@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Our Story ❤️</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@200;400;600&family=Great+Vibes&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --accent: #ff4d6d;
+            --gold: #ffb703;
+            --glass: rgba(255, 255, 255, 0.08);
+        }
+
+        * {
+            margin: 0; padding: 0; box-sizing: border-box;
+            cursor: none; /* Hidden by default for custom cursor */
+        }
+
+        body {
+            background: linear-gradient(-45deg, #0f0c29, #302b63, #24243e, #e73c7e);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            font-family: 'Montserrat', sans-serif;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            color: white;
+            touch-action: manipulation; /* Prevents zooming on fast taps */
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* --- CURSOR STYLE --- */
+        #cursor {
+            position: fixed;
+            width: 4px;
+            height: 4px;
+            background: #fff;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 10000;
+            box-shadow: 0 0 8px 2px rgba(255, 255, 255, 0.8);
+            transition: transform 0.1s ease-out;
+            transform: translate(-50%, -50%);
+        }
+
+        .sparkle {
+            position: fixed;
+            width: 2px;
+            height: 2px;
+            background: var(--gold);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            animation: fly 0.6s ease-out forwards;
+        }
+
+        @keyframes fly {
+            0% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+            100% { transform: translate(calc(-50% + 15px), 25px) scale(0); opacity: 0; }
+        }
+
+        /* --- GLASS CARD --- */
+        .glass-card {
+            background: var(--glass);
+            backdrop-filter: blur(40px);
+            -webkit-backdrop-filter: blur(40px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 40px;
+            padding: 50px 30px;
+            text-align: center;
+            width: 85%;
+            max-width: 400px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.4);
+            z-index: 10;
+        }
+
+        .page { display: none; }
+        .active { display: block; animation: fadeIn 0.8s ease forwards; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; filter: blur(5px); transform: translateY(10px); }
+            to { opacity: 1; filter: blur(0); transform: translateY(0); }
+        }
+
+        h1 { font-family: 'Dancing Script', cursive; font-size: 2.2rem; margin-bottom: 20px; }
+        p { font-weight: 300; font-size: 0.8rem; letter-spacing: 1.5px; line-height: 1.6; margin-bottom: 25px; }
+
+        /* --- FLAMES STYLE --- */
+        .flames-box { display: flex; flex-direction: column; gap: 12px; margin-bottom: 20px; }
+        
+        input {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.2);
+            padding: 12px;
+            border-radius: 12px;
+            color: white;
+            text-align: center;
+            outline: none;
+            font-size: 0.8rem;
+        }
+
+        #flamesResult {
+            height: 40px;
+            font-size: 1.8rem;
+            font-family: 'Dancing Script', cursive;
+            color: var(--gold);
+            text-shadow: 0 0 10px rgba(255,183,3,0.5);
+            margin: 10px 0;
+        }
+
+        /* --- BUTTONS --- */
+        .btn {
+            background: white;
+            color: #302b63;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 30px;
+            font-size: 0.65rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: 0.3s;
+        }
+
+        .btn:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(255,255,255,0.2); }
+        #noBtn { background: transparent; border: 1px solid white; color: white; margin-left: 8px; }
+
+        .final-msg {
+            font-family: 'Great Vibes', cursive;
+            font-size: 4.5rem;
+            background: linear-gradient(45deg, #fff, #ff4d6d, #ffb703);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 5px 15px rgba(255,77,109,0.3));
+            display: block;
+            margin: 20px 0;
+        }
+
+        /* --- RESPONSIVE / MOBILE OVERRIDES --- */
+        @media (hover: none) and (pointer: coarse) {
+            * { cursor: auto !important; }
+            #cursor, .sparkle { display: none !important; }
+            .glass-card { width: 92%; padding: 40px 20px; }
+            h1 { font-size: 1.8rem; }
+            .final-msg { font-size: 3rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="cursor"></div>
+
+    <div class="glass-card">
+        <div id="p1" class="page active">
+            <h1>A Little Secret...</h1>
+            <p>There's something I've been<br>meaning to tell you.</p>
+            <div style="font-size: 45px; cursor: pointer;" onclick="showLetter()">💖</div>
+        </div>
+
+        <div id="p2" class="page">
+            <h1>Dear You,</h1>
+            <p id="typewriter" style="min-height: 80px; text-transform: none; font-style: italic;"></p>
+            <button class="btn" onclick="nextPage('p3')">Check our Compatibility</button>
+        </div>
+
+        <div id="p3" class="page">
+            <h1>FLAMES</h1>
+            <p>Enter our names to see our fate.</p>
+            <div class="flames-box">
+                <input type="text" id="name1" placeholder="Your Name">
+                <input type="text" id="name2" placeholder="My Name">
+                <div id="flamesResult"></div>
+                <button class="btn" onclick="calculateFlames()">Reveal Destiny</button>
+            </div>
+            <button class="btn" style="background:none; color:white; font-size: 0.5rem; border: none; opacity: 0.5;" onclick="nextPage('p4')">Next Page</button>
+        </div>
+
+        <div id="p4" class="page">
+            <h1>Wait...</h1>
+            <p>Regardless of the game,<br>my heart already knows.</p>
+            <div style="display: flex; justify-content: center; gap: 10px;">
+                <button class="btn" onclick="celebrate()">Yes</button>
+                <button id="noBtn" class="btn" onmouseover="dodge()" onclick="dodge()">No</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const cursor = document.getElementById('cursor');
+        const isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+
+        // 1. Precise Cursor (Disabled for Mobile)
+        if (!isTouchDevice) {
+            document.addEventListener('mousemove', (e) => {
+                cursor.style.left = e.clientX + 'px';
+                cursor.style.top = e.clientY + 'px';
+                
+                if(Math.random() > 0.8) {
+                    const sparkle = document.createElement('div');
+                    sparkle.className = 'sparkle';
+                    sparkle.style.left = e.clientX + 'px';
+                    sparkle.style.top = e.clientY + 'px';
+                    document.body.appendChild(sparkle);
+                    setTimeout(() => sparkle.remove(), 600);
+                }
+            });
+
+            document.querySelectorAll('button, div, input').forEach(item => {
+                item.addEventListener('mouseenter', () => cursor.style.transform = 'translate(-50%, -50%) scale(4)');
+                item.addEventListener('mouseleave', () => cursor.style.transform = 'translate(-50%, -50%) scale(1)');
+            });
+        }
+
+        // 2. Navigation
+        function nextPage(id) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+        }
+
+        // 3. Typewriter
+        function showLetter() {
+            nextPage('p2');
+            const text = "Every time I think about the future, you're always there. You've turned my world into something beautiful.";
+            let i = 0;
+            const target = document.getElementById('typewriter');
+            target.innerHTML = ""; // Clear existing text
+            function type() {
+                if (i < text.length) {
+                    target.innerHTML += text.charAt(i);
+                    i++;
+                    setTimeout(type, 40);
+                }
+            }
+            setTimeout(type, 500);
+        }
+
+        // 4. Rigged FLAMES Logic
+        let toggle = true;
+        function calculateFlames() {
+            const n1 = document.getElementById('name1').value;
+            const n2 = document.getElementById('name2').value;
+            const res = document.getElementById('flamesResult');
+
+            if(!n1 || !n2) { res.innerText = "❤️"; return; }
+
+            res.style.opacity = 0;
+            setTimeout(() => {
+                res.innerText = toggle ? "Lovers" : "Marriage";
+                res.style.opacity = 1;
+                toggle = !toggle;
+            }, 200);
+        }
+
+        // 5. Dodge (Improved for both Desktop and Mobile)
+        function dodge() {
+            const btn = document.getElementById('noBtn');
+            btn.style.position = 'fixed';
+            // Keeps button within visible bounds
+            const x = Math.random() * 60 + 20; 
+            const y = Math.random() * 60 + 20;
+            btn.style.left = x + 'vw';
+            btn.style.top = y + 'vh';
+        }
+
+        // 6. Final Page
+        function celebrate() {
+            const card = document.querySelector('.glass-card');
+            card.innerHTML = `
+                <p style="margin-bottom: 0;">It was always you...</p>
+                <span class="final-msg">I Love You</span>
+                <p style="margin-top: 10px; font-size: 0.7rem;">Today, Tomorrow, & Forever.</p>
+                <div style="font-size: 30px; margin-top: 20px; filter: drop-shadow(0 0 10px gold);">💍 ✨ ♾️</div>
+            `;
+        }
+    </script>
+</body>
+</html>
